@@ -3,10 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Meu App</title>
+    <meta name="description" content="Café Raízes — cafeteria artesanal em São Paulo. Cafés especiais, doces caseiros e salgados, num ambiente acolhedor." />
+    <title>Café Raízes — Cafeteria Artesanal</title>
+    <script>
+      // Aplica o tema salvo antes da primeira pintura, para a página não piscar.
+      try {
+        var saved = localStorage.getItem("cafe-raizes-tema");
+        var dark =
+          saved === "escuro" ||
+          (saved !== "claro" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.setAttribute("data-theme", dark ? "escuro" : "claro");
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      } catch (e) {
+        // Sem armazenamento: segue o tema do aparelho.
+        if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.classList.add("dark");
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
+    <script type="module" src="./index.tsx"></script>
   </body>
 </html>

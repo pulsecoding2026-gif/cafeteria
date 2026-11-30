@@ -11,34 +11,34 @@ export default function Location() {
   return (
     <section
       id="localizacao"
-      className="bg-stone-50 py-20 px-4"
+      className="bg-stone-50 px-4 py-20 transition-colors duration-200 dark:bg-stone-950"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="mx-auto max-w-6xl">
         {/* Cabeçalho */}
-        <div className="text-center mb-14">
-          <span className="inline-block text-amber-700 text-sm font-semibold tracking-widest uppercase mb-3">
+        <div className="mb-14 text-center">
+          <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">
             Nos encontre
           </span>
-          <h2 className="text-4xl font-bold text-stone-800 tracking-tight">
+          <h2 className="text-4xl font-bold tracking-tight text-stone-800 dark:text-stone-100">
             Onde Estamos
           </h2>
-          <p className="mt-3 text-stone-500 text-lg max-w-xl mx-auto">
+          <p className="mx-auto mt-3 max-w-xl text-lg text-stone-500 dark:text-stone-400">
             Venha nos visitar e aproveitar um momento especial num lugar acolhedor e cheio de aroma.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-2">
           {/* Coluna de info */}
           <div className="flex flex-col gap-8">
             {/* Endereço */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-8 shadow-sm">
+            <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm transition-colors duration-200 dark:border-stone-800 dark:bg-stone-900">
               <div className="flex items-start gap-4">
-                <div className="bg-amber-100 rounded-xl p-3 mt-1 shrink-0">
-                  <MapPin className="text-amber-700" size={22} />
+                <div className="mt-1 shrink-0 rounded-xl bg-amber-100 p-3 dark:bg-amber-900/40">
+                  <MapPin className="text-amber-700 dark:text-amber-400" size={22} />
                 </div>
                 <div>
-                  <h3 className="text-stone-800 font-bold text-lg mb-2">Endereço</h3>
-                  <p className="text-stone-600 leading-relaxed">
+                  <h3 className="mb-2 text-lg font-bold text-stone-800 dark:text-stone-100">Endereço</h3>
+                  <p className="leading-relaxed text-stone-600 dark:text-stone-300">
                     Rua das Flores, 142 — Bairro Jardim Sereno<br />
                     São Paulo – SP, CEP 01310-100
                   </p>
@@ -46,7 +46,7 @@ export default function Location() {
                     href="https://maps.google.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 mt-4 text-amber-700 hover:text-amber-800 font-medium text-sm transition-colors"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 transition-colors hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300"
                   >
                     <Navigation size={14} />
                     Ver no Google Maps
@@ -56,30 +56,30 @@ export default function Location() {
             </div>
 
             {/* Horários */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-8 shadow-sm">
+            <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm transition-colors duration-200 dark:border-stone-800 dark:bg-stone-900">
               <div className="flex items-start gap-4">
-                <div className="bg-amber-100 rounded-xl p-3 mt-1 shrink-0">
-                  <Clock className="text-amber-700" size={22} />
+                <div className="mt-1 shrink-0 rounded-xl bg-amber-100 p-3 dark:bg-amber-900/40">
+                  <Clock className="text-amber-700 dark:text-amber-400" size={22} />
                 </div>
                 <div className="w-full">
-                  <h3 className="text-stone-800 font-bold text-lg mb-4">Horários de Funcionamento</h3>
+                  <h3 className="mb-4 text-lg font-bold text-stone-800 dark:text-stone-100">Horários de Funcionamento</h3>
                   <ul className="flex flex-col gap-3">
                     {horarios.map((item, idx) => (
                       <li
                         key={idx}
                         className={cn(
-                          "flex justify-between items-center py-2.5 px-4 rounded-xl text-sm",
+                          "flex items-center justify-between rounded-xl border px-4 py-2.5 text-sm",
                           idx === 0
-                            ? "bg-amber-50 border border-amber-100"
-                            : "bg-stone-50 border border-stone-100"
+                            ? "border-amber-100 bg-amber-50 dark:border-amber-900/50 dark:bg-amber-900/20"
+                            : "border-stone-100 bg-stone-50 dark:border-stone-800 dark:bg-stone-950"
                         )}
                       >
-                        <span className="text-stone-600 font-medium">{item.dia}</span>
-                        <span className="text-amber-700 font-bold">{item.horario}</span>
+                        <span className="font-medium text-stone-600 dark:text-stone-300">{item.dia}</span>
+                        <span className="font-bold text-amber-700 dark:text-amber-400">{item.horario}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-4 text-stone-400 text-xs">
+                  <p className="mt-4 text-xs text-stone-400 dark:text-stone-500">
                     * Horários podem variar em datas comemorativas.
                   </p>
                 </div>
@@ -88,23 +88,23 @@ export default function Location() {
           </div>
 
           {/* Mapa / imagem ilustrativa */}
-          <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm min-h-[340px] lg:min-h-0 relative">
+          <div className="relative min-h-[340px] overflow-hidden rounded-2xl border border-stone-200 shadow-sm lg:min-h-0 dark:border-stone-800">
             <img
               src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80"
               alt="Interior aconchegante da cafeteria"
-              className="w-full h-full object-cover"
+              loading="lazy"
+              className="h-full w-full object-cover"
               style={{ minHeight: 340 }}
             />
-            {/* Overlay suave + badge de endereço */}
             <div className="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-stone-900/10 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5">
-              <div className="bg-white/90 backdrop-blur-sm rounded-xl px-5 py-4 flex items-center gap-3 shadow-lg">
-                <div className="bg-amber-100 rounded-lg p-2 shrink-0">
-                  <MapPin className="text-amber-700" size={18} />
+              <div className="flex items-center gap-3 rounded-xl bg-white/90 px-5 py-4 shadow-lg backdrop-blur-sm dark:bg-stone-900/90">
+                <div className="shrink-0 rounded-lg bg-amber-100 p-2 dark:bg-amber-900/40">
+                  <MapPin className="text-amber-700 dark:text-amber-400" size={18} />
                 </div>
                 <div>
-                  <p className="text-stone-800 font-semibold text-sm leading-tight">Café Aroma da Serra</p>
-                  <p className="text-stone-500 text-xs mt-0.5">Rua das Flores, 142 — São Paulo, SP</p>
+                  <p className="text-sm font-semibold leading-tight text-stone-800 dark:text-stone-100">Café Raízes</p>
+                  <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">Rua das Flores, 142 — São Paulo, SP</p>
                 </div>
               </div>
             </div>

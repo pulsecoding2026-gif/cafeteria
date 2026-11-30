@@ -1,3 +1,4 @@
+import { Coffee } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Hero() {
@@ -31,7 +32,7 @@ export default function Hero() {
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 bg-amber-900/40 border border-amber-700/40 text-amber-300 text-sm font-medium px-4 py-1.5 rounded-full mb-8 backdrop-blur-sm">
-          <span className="text-base">☕</span>
+          <Coffee size={16} aria-hidden="true" />
           <span>Cafeteria artesanal desde 2015</span>
         </div>
 

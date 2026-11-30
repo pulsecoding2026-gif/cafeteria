@@ -1,4 +1,4 @@
-import { Globe, MessageCircle, Camera, Send } from "lucide-react";
+import { Globe, MessageCircle, Camera, Send, Coffee } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function Footer() {
@@ -10,22 +10,24 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-stone-900 border-t border-stone-700/60">
-      <div className="max-w-6xl mx-auto px-6 py-12">
+    <footer className="border-t border-stone-700/60 bg-stone-900 dark:border-stone-800 dark:bg-stone-950">
+      <div className="mx-auto max-w-6xl px-6 py-12">
         <div className="flex flex-col items-center gap-6">
           {/* Logo / Nome */}
           <div className="flex flex-col items-center gap-1">
-            <span className="text-2xl">☕</span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-700">
+              <Coffee size={20} className="text-amber-100" />
+            </div>
             <span className="text-xl font-bold tracking-tight text-amber-100">
               Café Raízes
             </span>
-            <span className="text-stone-400 text-sm">
+            <span className="text-sm text-stone-400">
               Sabor artesanal em cada xícara
             </span>
           </div>
 
           {/* Divider */}
-          <div className="w-16 h-px bg-amber-700/50" />
+          <div className="h-px w-16 bg-amber-700/50" />
 
           {/* Social Icons */}
           <div className="flex items-center gap-4">
@@ -35,10 +37,9 @@ export default function Footer() {
                 href={href}
                 aria-label={label}
                 className={cn(
-                  "w-9 h-9 rounded-full flex items-center justify-center",
-                  "bg-stone-800 border border-stone-700 text-stone-400",
-                  "hover:bg-amber-800/40 hover:border-amber-600/60 hover:text-amber-300",
-                  "transition-all duration-200"
+                  "flex h-9 w-9 items-center justify-center rounded-full",
+                  "border border-stone-700 bg-stone-800 text-stone-400",
+                  "transition-all duration-200 hover:border-amber-600/60 hover:bg-amber-800/40 hover:text-amber-300"
                 )}
               >
                 <Icon size={16} />
@@ -48,22 +49,26 @@ export default function Footer() {
 
           {/* Links de navegação rápida */}
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            {["Cardápio", "Localização", "Contato"].map((link) => (
+            {[
+              { label: "Cardápio", href: "#cardapio" },
+              { label: "Localização", href: "#localizacao" },
+              { label: "Contato", href: "#contato" },
+            ].map((link) => (
               <a
-                key={link}
-                href={`#${link.toLowerCase().replace("ã", "a").replace("ç", "c")}`}
-                className="text-stone-400 text-sm hover:text-amber-300 transition-colors duration-200"
+                key={link.label}
+                href={link.href}
+                className="text-sm text-stone-400 transition-colors duration-200 hover:text-amber-300"
               >
-                {link}
+                {link.label}
               </a>
             ))}
           </nav>
 
           {/* Divider */}
-          <div className="w-full h-px bg-stone-700/50" />
+          <div className="h-px w-full bg-stone-700/50 dark:bg-stone-800" />
 
           {/* Copyright */}
-          <p className="text-stone-500 text-xs text-center">
+          <p className="text-center text-xs text-stone-500">
             © {new Date().getFullYear()} Café Raízes — Todos os direitos reservados.
           </p>
         </div>
