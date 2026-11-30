@@ -63,10 +63,10 @@ export default function ThemeSelector({
   if (layout === "list") {
     return (
       <div role="group" aria-label="Escolher tema">
-        <p className="px-1 pb-2 text-xs font-semibold uppercase tracking-widest text-stone-400 dark:text-stone-500">
+        <p className="px-1 pb-2 text-xs font-semibold uppercase tracking-widest text-muted">
           Tema
         </p>
-        <div className="grid grid-cols-3 gap-1 rounded-xl border border-stone-200 bg-stone-100 p-1 dark:border-stone-800 dark:bg-stone-900">
+        <div className="grid grid-cols-3 gap-1 rounded-md border border-line bg-paper p-1">
           {options.map(({ value, label, Icon }) => {
             const active = preference === value;
             return (
@@ -76,10 +76,10 @@ export default function ThemeSelector({
                 onClick={() => setPreference(value)}
                 aria-pressed={active}
                 className={cn(
-                  "flex flex-col items-center gap-1 rounded-lg px-2 py-2.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600",
+                  "flex flex-col items-center gap-1 rounded-lg px-2 py-2.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                   active
-                    ? "bg-white text-amber-800 shadow-sm dark:bg-stone-800 dark:text-amber-300"
-                    : "text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-100"
+                    ? "bg-surface text-accent"
+                    : "text-muted hover:text-ink"
                 )}
               >
                 <Icon size={17} aria-hidden="true" />
@@ -102,7 +102,7 @@ export default function ThemeSelector({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`Tema atual: ${current?.label}. Escolher tema`}
-        className="flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm font-medium text-stone-600 shadow-sm transition-colors duration-200 hover:border-amber-300 hover:text-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-amber-700 dark:hover:text-amber-300"
+        className="flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:border-line hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <CurrentIcon preference={preference} resolved={resolved} />
         <span className="hidden lg:inline">{current?.label}</span>
@@ -117,7 +117,7 @@ export default function ThemeSelector({
         <div
           role="menu"
           aria-label="Temas disponíveis"
-          className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-stone-200 bg-white py-1.5 shadow-lg dark:border-stone-800 dark:bg-stone-900"
+          className="absolute right-0 mt-2 w-60 overflow-hidden rounded-md border border-line bg-surface py-1.5 shadow-lg"
         >
           {options.map(({ value, label, description, Icon }) => {
             const active = preference === value;
@@ -131,23 +131,23 @@ export default function ThemeSelector({
                   setPreference(value);
                   setOpen(false);
                 }}
-                className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors duration-200 hover:bg-amber-50 focus-visible:bg-amber-50 focus-visible:outline-none dark:hover:bg-stone-800 dark:focus-visible:bg-stone-800"
+                className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors duration-200 hover:bg-accent-soft focus-visible:bg-accent-soft focus-visible:outline-none"
               >
                 <Icon
                   size={17}
                   aria-hidden="true"
-                  className="shrink-0 text-amber-700 dark:text-amber-400"
+                  className="shrink-0 text-accent"
                 />
                 <span className="flex-1">
-                  <span className="block text-sm font-medium text-stone-800 dark:text-stone-100">
+                  <span className="block text-sm font-medium text-ink">
                     {label}
                   </span>
-                  <span className="block text-xs text-stone-500 dark:text-stone-400">
+                  <span className="block text-xs text-muted">
                     {description}
                   </span>
                 </span>
                 {active && (
-                  <Check size={16} aria-hidden="true" className="shrink-0 text-amber-700 dark:text-amber-400" />
+                  <Check size={16} aria-hidden="true" className="shrink-0 text-accent" />
                 )}
               </button>
             );

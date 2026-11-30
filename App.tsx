@@ -1,6 +1,7 @@
 import { ThemeProvider } from "@/lib/theme";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import Sobre from "@/components/Sobre";
 import Menu from "@/components/Menu";
 import Location from "@/components/Location";
 import Contact from "@/components/Contact";
@@ -9,12 +10,15 @@ import Footer from "@/components/Footer";
 export default function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-stone-50 text-stone-800 transition-colors duration-200 dark:bg-stone-950 dark:text-stone-100">
+      <div className="min-h-screen bg-paper font-sans text-ink transition-colors duration-200">
         <Navbar />
-        <Hero />
-        <Menu />
-        <Location />
-        <Contact />
+        <main>
+          <Hero />
+          <Sobre />
+          <Menu />
+          <Location />
+          <Contact />
+        </main>
         <Footer />
       </div>
     </ThemeProvider>

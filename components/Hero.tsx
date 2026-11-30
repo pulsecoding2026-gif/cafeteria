@@ -1,105 +1,81 @@
-import { Coffee } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, ArrowDown } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600&q=80')",
-        }}
-      />
+    <section id="topo" className="mx-auto max-w-[1240px] px-5 pb-16 pt-10 md:px-8 md:pb-20 md:pt-16">
+      <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-6 lg:pt-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            Cafeteria · São Paulo — desde 2015
+          </p>
+          <h1 className="mt-5 text-[44px] leading-[1.05] md:text-[64px]">
+            Café de origem, torrado aqui, servido sem pressa.
+          </h1>
+          <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-muted">
+            O grão vem da Serra da Mantiqueira e a torra acontece em pequenos
+            lotes, a poucos passos do balcão. O pão é de fermentação natural e
+            o bolo de banana sai do forno toda manhã.
+          </p>
 
-      {/* Overlay suave em tons quentes */}
-      <div className="absolute inset-0 bg-gradient-to-b from-stone-950/60 via-stone-900/50 to-stone-950/75" />
-
-      {/* Grain texture overlay */}
-      <div
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E\")",
-        }}
-      />
-
-      {/* Content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 bg-amber-900/40 border border-amber-700/40 text-amber-300 text-sm font-medium px-4 py-1.5 rounded-full mb-8 backdrop-blur-sm">
-          <Coffee size={16} aria-hidden="true" />
-          <span>Cafeteria artesanal desde 2015</span>
-        </div>
-
-        {/* Title */}
-        <h1 className="text-5xl md:text-7xl font-bold text-stone-50 tracking-tight leading-tight mb-6">
-          Um café que
-          <span className="block text-amber-400">
-            aquece a alma
-          </span>
-        </h1>
-
-        {/* Subtitle */}
-        <p className="text-lg md:text-xl text-stone-300 max-w-2xl mx-auto leading-relaxed mb-10">
-          Grãos selecionados, receitas artesanais e um ambiente acolhedor para você desacelerar, saborear e se reconectar.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#cardapio">
-            <Button
-              className="bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold text-base px-8 py-3 rounded-xl transition-all duration-200 shadow-lg shadow-amber-900/40 hover:shadow-amber-700/50 hover:-translate-y-0.5"
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            <a
+              href="#cardapio"
+              className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-[15px] font-medium text-paper transition-colors duration-150 hover:bg-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
-              Ver Cardápio
-            </Button>
-          </a>
-          <a href="#localizacao">
-            <Button
-              className="bg-white/10 hover:bg-white/20 text-stone-100 font-medium text-base px-8 py-3 rounded-xl border border-white/20 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5"
+              Ver o cardápio
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a
+              href="#localizacao"
+              className="text-[15px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
             >
               Como chegar
-            </Button>
-          </a>
+            </a>
+          </div>
+
+          <p className="mt-10 border-t border-line pt-5 text-sm text-muted">
+            Segunda a sexta, das 7h às 20h · Sábado, das 8h às 21h ·
+            Domingo, das 9h às 18h
+          </p>
         </div>
 
-        {/* Stats */}
-        <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12">
-          {[
-            { value: "10+", label: "Anos de história" },
-            { value: "30+", label: "Itens no cardápio" },
-            { value: "4.9★", label: "Avaliação no Google" },
-          ].map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="text-2xl font-bold text-amber-400">{stat.value}</div>
-              <div className="text-sm text-stone-400 mt-0.5">{stat.label}</div>
-            </div>
-          ))}
-        </div>
+        <figure className="lg:col-span-6">
+          <img
+            src="./img/interior-salao.webp"
+            alt="Salão do Café Raízes pela manhã, com mesas de madeira e luz natural"
+            width={1120}
+            height={2240}
+            className="aspect-[4/5] w-full rounded-lg object-cover"
+          />
+          <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-sm text-muted">
+            <span>O salão, numa manhã de terça.</span>
+            <span className="shrink-0">Rua das Flores, 142</span>
+          </figcaption>
+        </figure>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-stone-400 animate-bounce">
-        <span className="text-xs tracking-widest uppercase">Rolar</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M12 5v14" />
-          <path d="m19 12-7 7-7-7" />
-        </svg>
+      <div className="mt-14 grid gap-4 border-t border-line pt-6 text-[15px] text-muted sm:grid-cols-3">
+        <p>
+          <span className="font-medium text-ink">Torra da semana —</span> catuaí
+          amarelo, Mantiqueira.
+        </p>
+        <p>
+          <span className="font-medium text-ink">Coado na hora —</span> pergunte o
+          grão de hoje no balcão.
+        </p>
+        <p>
+          <span className="font-medium text-ink">Para levar —</span> bolo inteiro
+          com dois dias de antecedência.
+        </p>
       </div>
+
+      <a
+        href="#a-casa"
+        className="mt-12 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+      >
+        <ArrowDown size={15} aria-hidden="true" />
+        Conheça a casa
+      </a>
     </section>
   );
 }

@@ -1,6 +1,11 @@
 # Café Raízes — Cafeteria Artesanal
 
-Página da cafeteria Café Raízes, em São Paulo: apresentação, cardápio, localização e contato.
+Página da cafeteria Café Raízes, na Vila Madalena, em São Paulo:
+apresentação da casa, cardápio, localização e contato.
+
+O visual segue uma direção editorial de cafeteria de bairro: papel
+quente, tipografia serifada nos títulos, uma só cor de destaque e fotos
+próprias do salão, do preparo e dos pratos.
 
 ## Temas
 
