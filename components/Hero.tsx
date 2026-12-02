@@ -9,7 +9,7 @@ export default function Hero() {
             Cafeteria · São Paulo — desde 2015
           </p>
           <h1 className="mt-5 text-[44px] leading-[1.05] md:text-[64px]">
-            Café de origem, torrado aqui, servido sem pressa.
+            Café Bom é no VIDEOAPI
           </h1>
           <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-muted">
             O grão vem da Serra da Mantiqueira e a torra acontece em pequenos
